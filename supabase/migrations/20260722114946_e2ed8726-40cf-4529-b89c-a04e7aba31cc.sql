@@ -57,7 +57,7 @@ BEGIN
       email_change_token_new, recovery_token
     ) VALUES (
       v_admin_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-      'maxeaseoficial@gmail.com', crypt('maxease@2026', gen_salt('bf')),
+      'maxeaseoficial@gmail.com', crypt(encode(gen_random_bytes(24), 'hex'), gen_salt('bf')),
       now(), '{"provider":"email","providers":["email"]}'::jsonb,
       '{"name":"Henrique Castro"}'::jsonb,
       now(), now(), '', '', '', ''
@@ -83,7 +83,7 @@ BEGIN
       email_change_token_new, recovery_token
     ) VALUES (
       v_client_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-      'teste@gmail.com', crypt('teste123', gen_salt('bf')),
+      'teste@gmail.com', crypt(encode(gen_random_bytes(24), 'hex'), gen_salt('bf')),
       now(), '{"provider":"email","providers":["email"]}'::jsonb,
       '{"name":"Academia For Action"}'::jsonb,
       now(), now(), '', '', '', ''

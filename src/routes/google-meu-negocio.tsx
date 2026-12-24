@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BarChart3, CheckCircle2, MapPin, MessageCircle, Search, Star } from "lucide-react";
-import { Navbar, Footer } from "./index";
+import { Navbar, Footer, CTA } from "./index";
 import { useQuoteModal } from "@/components/QuoteModal";
+import { useReveal } from "@/components/site/useReveal";
+import { GoogleCompare, GoogleMap, GoogleWord } from "@/components/site/GoogleDemo";
 
 const pageUrl = "https://www.maxease.com.br/google-meu-negocio";
 
@@ -29,25 +30,21 @@ export const Route = createFileRoute("/google-meu-negocio")({
 
 const benefits = [
   {
-    icon: Search,
     title: "Mais visibilidade local",
     description:
       "Estruturamos o perfil para aumentar suas chances de aparecer nas buscas e no Google Maps.",
   },
   {
-    icon: Star,
     title: "Mais confiança",
     description:
       "Organizamos informações, imagens e avaliações para transmitir credibilidade desde o primeiro contato.",
   },
   {
-    icon: MessageCircle,
     title: "Mais oportunidades",
     description:
       "Facilitamos ligações, mensagens, rotas e visitas ao site para transformar pesquisas em contatos reais.",
   },
   {
-    icon: BarChart3,
     title: "Decisões com dados",
     description:
       "Acompanhamos os principais indicadores para entender como as pessoas encontram e acionam sua empresa.",
@@ -83,127 +80,113 @@ const faqs = [
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Otimização do Perfil da Empresa no Google",
-  serviceType: "Gestão e otimização do Google Meu Negócio",
-  provider: {
-    "@type": "ProfessionalService",
-    name: "MAXEASE Digital",
-    url: "https://www.maxease.com.br/",
-    telephone: "+55 42 98837-7640",
-    email: "maxeaseoficial@gmail.com",
-  },
-  areaServed: { "@type": "Country", name: "Brasil" },
-  url: pageUrl,
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Otimização do Perfil da Empresa no Google",
+      serviceType: "Gestão e otimização do Google Meu Negócio",
+      provider: {
+        "@type": "ProfessionalService",
+        name: "MAXEASE Digital",
+        url: "https://www.maxease.com.br/",
+        telephone: "+55 42 98837-7640",
+        email: "maxeaseoficial@gmail.com",
+      },
+      areaServed: { "@type": "Country", name: "Brasil" },
+      url: pageUrl,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ],
 };
 
 function GoogleBusinessPage() {
-  const { open: openQuote } = useQuoteModal();
+  const { open } = useQuoteModal();
+  const list = useReveal<HTMLElement>(0.15);
+  const gains = useReveal<HTMLElement>(0.15);
+  const doubts = useReveal<HTMLElement>(0.15);
 
   return (
-    <div className="min-h-screen bg-[#071426] text-white selection:bg-brand-blue/20">
+    <div className="min-h-screen bg-[#0B0D12] text-white selection:bg-brand-blue/30">
       <Navbar />
       <main>
-        <section className="relative overflow-hidden px-4 pb-24 pt-40 sm:px-6 sm:pb-32 sm:pt-48">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(21,94,239,0.28),transparent_42%)]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-blue/30 bg-brand-blue/10 px-4 py-2 text-sm text-blue-200">
-                <MapPin className="h-4 w-4" /> Presença local no Google
-              </div>
-              <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                Sua empresa mais visível no{" "}
-                <span className="text-brand-blue">Google e no Maps</span>.
+        <section className="mx-hero mx-hero--page">
+          <div className="mx-wrap mx-gmn">
+            <div className="mx-gmn__text">
+              <h1>
+                <span>Sua empresa mais </span>
+                <span>
+                  visível no <GoogleWord />{" "}
+                </span>
+                <span>e no Maps</span>
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              <p>
                 Otimizamos o Perfil da Empresa no Google para ajudar negócios a serem encontrados,
                 transmitir confiança e gerar mais contatos de clientes da região.
               </p>
-              <button
-                type="button"
-                onClick={openQuote}
-                className="mt-10 inline-flex items-center gap-2 rounded-lg bg-brand-blue px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition hover:bg-brand-bright"
-              >
-                Quero melhorar meu perfil
-                <MessageCircle className="h-4 w-4" />
-              </button>
+              <div className="mx-hero__actions">
+                <button type="button" onClick={open} className="mx-btn">
+                  Quero melhorar meu perfil
+                  <i />
+                </button>
+              </div>
             </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-7 shadow-2xl backdrop-blur sm:p-9">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-brand-light">
-                O que fazemos
-              </p>
-              <ul className="mt-7 space-y-4">
-                {deliverables.map((item) => (
-                  <li key={item} className="flex gap-3 text-slate-200">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <GoogleMap />
           </div>
         </section>
 
-        <section className="bg-white px-4 py-24 text-slate-900 sm:px-6 sm:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-brand-blue">
-                Resultados para empresas
-              </p>
-              <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-                Transforme pesquisas locais em novos contatos.
-              </h2>
-            </div>
-            <div className="mt-14 grid gap-5 md:grid-cols-2">
-              {benefits.map(({ icon: Icon, title, description }) => (
-                <article key={title} className="rounded-2xl border border-slate-200 p-7 shadow-sm">
-                  <Icon className="h-8 w-8 text-brand-blue" />
-                  <h3 className="mt-5 text-xl font-bold">{title}</h3>
-                  <p className="mt-3 leading-relaxed text-slate-600">{description}</p>
+        <GoogleCompare />
+
+        <section ref={list} className="mx-about">
+          <div className="mx-wrap">
+            <h2 className="mx-h2 mx-rise">O que fazemos no seu perfil</h2>
+            <ul className="mx-gmn__list">
+              {deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section ref={gains} className="mx-serv">
+          <div className="mx-wrap">
+            <h2 className="mx-h2 mx-rise">Transforme pesquisas locais em novos contatos</h2>
+            <div className="mx-gains">
+              {benefits.map(({ title, description }) => (
+                <article key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="px-4 py-24 sm:px-6 sm:py-32">
-          <div className="mx-auto max-w-4xl">
-            <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-brand-light">
-              Dúvidas frequentes
-            </p>
-            <h2 className="mt-4 text-center text-4xl font-bold">
-              Google Meu Negócio para empresas
-            </h2>
-            <div className="mt-12 space-y-4">
-              {faqs.map((faq) => (
-                <article
-                  key={faq.question}
-                  className="rounded-2xl border border-white/10 bg-white/[0.05] p-6"
-                >
-                  <h3 className="text-lg font-bold">{faq.question}</h3>
-                  <p className="mt-3 leading-relaxed text-slate-300">{faq.answer}</p>
-                </article>
+        <section ref={doubts} className="mx-about">
+          <div className="mx-wrap mx-faq">
+            <h2 className="mx-h2 mx-rise">Dúvidas frequentes</h2>
+            <div>
+              {faqs.map((faq, i) => (
+                <details key={faq.question} open={i === 0}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-brand-blue px-4 py-20 text-center sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-5xl">
-            Pronto para fortalecer sua presença no Google?
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
-            Fale com a MAXEASE e receba uma análise do perfil da sua empresa.
-          </p>
-          <button
-            type="button"
-            onClick={openQuote}
-            className="mt-8 rounded-lg bg-white px-7 py-4 text-sm font-bold text-brand-deep transition hover:scale-[1.02]"
-          >
-            Solicitar análise
-          </button>
-        </section>
+        <CTA
+          title="Pronto para fortalecer sua presença no Google?"
+          text="Fale com a MAXEASE e receba uma análise do perfil da sua empresa."
+          action="Solicitar análise"
+        />
       </main>
       <Footer />
       <script

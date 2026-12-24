@@ -208,11 +208,8 @@ export const getCurrentAdminUser = createServerFn({ method: "GET" }).handler(asy
   const validated = await getValidatedAdminSession();
   if (!validated) return null;
 
-  return {
-    ...validated.user,
-    accessToken: validated.session.access_token,
-    refreshToken: validated.session.refresh_token,
-  };
+  // os tokens ficam só no cookie httpOnly: nunca vão para o navegador
+  return validated.user;
 });
 
 export const requireAdminAccess = createServerFn({ method: "GET" }).handler(async () => {
@@ -223,8 +220,6 @@ export const requireAdminAccess = createServerFn({ method: "GET" }).handler(asyn
 
   return {
     user: validated.user,
-    accessToken: validated.session.access_token,
-    refreshToken: validated.session.refresh_token,
   };
 });
 

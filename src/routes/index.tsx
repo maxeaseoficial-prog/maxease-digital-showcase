@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Instagram, Mail, Menu, X, Youtube } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useQuoteModal } from "@/components/QuoteModal";
@@ -41,6 +41,46 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+/* ---------------- Dados para buscadores e IAs ---------------- */
+const SITE = "https://www.maxease.com.br/";
+const COMPANY = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE}#empresa`,
+      name: "MAXEASE Digital",
+      url: SITE,
+      description:
+        "Criação de sites profissionais, sistemas personalizados e otimização do Perfil da Empresa no Google.",
+      founder: { "@type": "Person", name: "Henrique Castro" },
+      telephone: "+55 42 98837-7640",
+      email: "maxeaseoficial@gmail.com",
+      areaServed: { "@type": "Country", name: "Brasil" },
+      sameAs: ["https://www.instagram.com/max.ease/", "https://www.youtube.com/@MaxEase"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Serviços",
+        itemListElement: [
+          "Sites profissionais",
+          "Sistemas personalizados",
+          "Google Meu Negócio",
+          "Produção audiovisual",
+          "Criativos para campanhas",
+        ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}#site`,
+      url: SITE,
+      name: "MAXEASE Digital",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE}#empresa` },
+    },
+  ],
+};
 
 /* ---------------- Navbar ---------------- */
 type NavLink =
@@ -195,10 +235,59 @@ export function Navbar() {
 }
 
 /* ---------------- Hero ---------------- */
+/* você e a logo acompanham o mouse em profundidades diferentes */
+function useHeroMotion() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    if (!matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) return;
+    const mark = el.querySelector(".mx-hero__logo")!;
+    const now = [0, 0, 0];
+    const goal = [0, 0, 0];
+    let raf = 0;
+    const step = () => {
+      let moving = false;
+      now.forEach((v, i) => {
+        now[i] = v + (goal[i] - v) * 0.09;
+        if (Math.abs(goal[i] - now[i]) > 0.001) moving = true;
+      });
+      el.style.setProperty("--mx", now[0].toFixed(4));
+      el.style.setProperty("--my", now[1].toFixed(4));
+      el.style.setProperty("--near", now[2].toFixed(4));
+      raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => {
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const m = mark.getBoundingClientRect();
+      goal[0] = (e.clientX - r.left) / r.width - 0.5;
+      goal[1] = (e.clientY - r.top) / r.height - 0.5;
+      const d = Math.hypot(e.clientX - m.left - m.width / 2, e.clientY - m.top - m.height / 2);
+      goal[2] = Math.max(0, 1 - d / m.width);
+      go();
+    };
+    const leave = () => {
+      goal.fill(0);
+      go();
+    };
+    el.addEventListener("pointermove", move, { passive: true });
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return ref;
+}
+
 function Hero() {
   const { open } = useQuoteModal();
+  const ref = useHeroMotion();
   return (
-    <section id="inicio" className="mx-hero">
+    <section id="inicio" ref={ref} className="mx-hero">
       <div className="mx-hero__figure">
         <Mark className="mx-hero__logo" />
         <img
@@ -264,16 +353,24 @@ function About() {
 }
 
 /* ---------------- CTA ---------------- */
-function CTA() {
+export function CTA({
+  title = "Vamos criar algo incrível para sua empresa?",
+  text = "Conte seu projeto. Retornamos com uma proposta sob medida em até 48 horas.",
+  action = "Solicitar orçamento",
+}: {
+  title?: string;
+  text?: string;
+  action?: string;
+}) {
   const { open } = useQuoteModal();
   const ref = useReveal<HTMLElement>(0.3);
   return (
     <section id="contato" ref={ref} className="mx-cta">
       <div className="mx-wrap">
-        <h2 className="mx-h2 mx-rise">Vamos criar algo incrível para sua empresa?</h2>
-        <p>Conte seu projeto. Retornamos com uma proposta sob medida em até 48 horas.</p>
+        <h2 className="mx-h2 mx-rise">{title}</h2>
+        <p>{text}</p>
         <button type="button" onClick={open} className="mx-btn">
-          Solicitar orçamento
+          {action}
           <i />
         </button>
       </div>
@@ -393,6 +490,10 @@ function Index() {
         <CTA />
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(COMPANY) }}
+      />
     </div>
   );
 }

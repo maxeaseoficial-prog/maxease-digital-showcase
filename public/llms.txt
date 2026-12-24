@@ -1,0 +1,31 @@
+# MAXEASE Digital
+
+> Empresa brasileira que cria sites profissionais, sistemas personalizados e otimiza o Perfil da Empresa no Google (Google Meu Negócio). Fundada por Henrique Castro. Atende empresas em todo o Brasil.
+
+## Páginas
+
+- [Início](https://www.maxease.com.br/): apresentação, projetos no ar, serviços e clientes
+- [Sites](https://www.maxease.com.br/sites): sites desenvolvidos pela MAXEASE
+- [Google Meu Negócio](https://www.maxease.com.br/google-meu-negocio): otimização do Perfil da Empresa no Google e no Maps, com dúvidas frequentes
+
+## Serviços
+
+- Sites profissionais: landing pages, sites institucionais e catálogos
+- Sistemas personalizados: sistemas sob medida para a rotina da empresa
+- Google Meu Negócio: otimização do Perfil da Empresa no Google
+- Produção audiovisual: vídeos institucionais, comerciais e reels
+- Criativos para campanhas: vídeos e criativos para tráfego pago
+
+## Projetos
+
+- [Grupo Froese](https://grupofroese-one.vercel.app/): site institucional do grupo
+- [Kora Gestão Inteligente](https://www.koragestaointeligente.com.br/): página de um sistema de gestão
+- [Kaylane Sales Method](https://kaylane-sales-method.lovable.app): consultoria e treinamento comercial
+- [Jonathan Veículos](https://www.lojajonathanveiculos.com.br/): loja de veículos
+
+## Contato
+
+- WhatsApp: +55 42 98837-7640
+- E-mail: maxeaseoficial@gmail.com
+- Instagram: https://www.instagram.com/max.ease/
+- Orçamento: proposta sob medida em até 48 horas

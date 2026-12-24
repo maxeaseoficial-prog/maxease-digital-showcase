@@ -4,23 +4,21 @@ import { useReveal } from "./useReveal";
 import grupo1 from "@/assets/site/grupo-1.webp";
 import grupo2 from "@/assets/site/grupo-2.webp";
 import grupo3 from "@/assets/site/grupo-3.webp";
-import grupoM from "@/assets/site/grupo-m.webp";
 import kora1 from "@/assets/site/kora-1.webp";
 import kora2 from "@/assets/site/kora-2.webp";
-import koraM from "@/assets/site/kora-m.webp";
 import kaylane1 from "@/assets/site/kaylane-1.webp";
 import kaylane2 from "@/assets/site/kaylane-2.webp";
 import kaylane3 from "@/assets/site/kaylane-3.webp";
-import kaylaneM from "@/assets/site/kaylane-m.webp";
-import jonathanM from "@/assets/site/jonathan-m.webp";
+import jonathan1 from "@/assets/site/jonathan-1.webp";
+import jonathan2 from "@/assets/site/jonathan-2.webp";
+import jonathan3 from "@/assets/site/jonathan-3.webp";
 
 type Project = {
   name: string;
   about: string;
   url: string;
   tint: string;
-  mobile: string;
-  desktop: string[];
+  screens: string[];
 };
 
 const PROJECTS: Project[] = [
@@ -29,32 +27,28 @@ const PROJECTS: Project[] = [
     about: "Site institucional do grupo, com logo em 3D e as empresas em um só lugar.",
     url: "https://grupofroese-one.vercel.app/",
     tint: "#B8852F",
-    mobile: grupoM,
-    desktop: [grupo1, grupo2, grupo3],
+    screens: [grupo1, grupo2, grupo3],
   },
   {
     name: "Kora Gestão Inteligente",
     about: "Página de um sistema de gestão: clientes, vendas, caixa e metas.",
     url: "https://www.koragestaointeligente.com.br/",
     tint: "#6E7687",
-    mobile: koraM,
-    desktop: [kora1, kora2],
+    screens: [kora1, kora2],
   },
   {
     name: "Kaylane Sales Method",
     about: "Consultoria e treinamento comercial, feita para captar contatos.",
     url: "https://kaylane-sales-method.lovable.app",
     tint: "#8E1F3A",
-    mobile: kaylaneM,
-    desktop: [kaylane1, kaylane2, kaylane3],
+    screens: [kaylane1, kaylane2, kaylane3],
   },
   {
     name: "Jonathan Veículos",
     about: "Loja de veículos com estoque, financiamento e contato direto pelo WhatsApp.",
     url: "https://www.lojajonathanveiculos.com.br/",
     tint: "#C4101A",
-    mobile: jonathanM,
-    desktop: [],
+    screens: [jonathan1, jonathan2, jonathan3],
   },
 ];
 
@@ -132,7 +126,7 @@ export function Showcase({ page = false }: { page?: boolean }) {
 
           <div
             ref={stage}
-            className={`mx-stage ${project.desktop.length ? "" : "mx-stage--phone"}`}
+            className="mx-stage"
             onPointerMove={tilt}
             onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
@@ -140,41 +134,22 @@ export function Showcase({ page = false }: { page?: boolean }) {
               if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
             }}
           >
-            {project.desktop.length > 0 && (
-              <div className="mx-browser" key={`d${active}`}>
-                <div className="mx-browser__bar">
-                  <i />
-                  <i />
-                  <i />
-                  <span>{new URL(project.url).host.replace("www.", "")}</span>
-                </div>
-                <div className="mx-browser__view">
-                  <div
-                    className="mx-browser__strip"
-                    style={{ transform: `translateY(-${(frame % project.desktop.length) * 100}%)` }}
-                  >
-                    {project.desktop.map((src, i) => (
-                      <img
-                        key={src}
-                        src={src}
-                        alt={i === 0 ? `Site ${project.name} no computador` : ""}
-                        width={1200}
-                        height={750}
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                </div>
+            <div className="mx-screen" key={active}>
+              <div
+                className="mx-screen__strip"
+                style={{ transform: `translateY(-${(frame % project.screens.length) * 100}%)` }}
+              >
+                {project.screens.map((src, i) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={i === 0 ? `Site ${project.name}` : ""}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                  />
+                ))}
               </div>
-            )}
-            <div className="mx-phone" key={`m${active}`}>
-              <img
-                src={project.mobile}
-                alt={`Site ${project.name} no celular`}
-                width={420}
-                height={909}
-                loading="lazy"
-              />
             </div>
           </div>
         </div>
