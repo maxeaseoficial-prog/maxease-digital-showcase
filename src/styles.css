@@ -35,8 +35,8 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-bright: var(--brand-bright);
   --color-brand-light: var(--brand-light);
-  --font-display: "Bodoni Moda", Didot, ui-serif, system-ui, sans-serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -116,7 +116,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
     font-synthesis-weight: none;
   }
 }

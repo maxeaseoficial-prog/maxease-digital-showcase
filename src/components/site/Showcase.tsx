@@ -33,14 +33,6 @@ const PROJECTS: Project[] = [
     desktop: [grupo1, grupo2, grupo3],
   },
   {
-    name: "Jonathan Veículos",
-    about: "Loja de veículos com estoque, financiamento e contato direto pelo WhatsApp.",
-    url: "https://www.lojajonathanveiculos.com.br/",
-    tint: "#C4101A",
-    mobile: jonathanM,
-    desktop: [],
-  },
-  {
     name: "Kora Gestão Inteligente",
     about: "Página de um sistema de gestão: clientes, vendas, caixa e metas.",
     url: "https://www.koragestaointeligente.com.br/",
@@ -55,6 +47,14 @@ const PROJECTS: Project[] = [
     tint: "#8E1F3A",
     mobile: kaylaneM,
     desktop: [kaylane1, kaylane2, kaylane3],
+  },
+  {
+    name: "Jonathan Veículos",
+    about: "Loja de veículos com estoque, financiamento e contato direto pelo WhatsApp.",
+    url: "https://www.lojajonathanveiculos.com.br/",
+    tint: "#C4101A",
+    mobile: jonathanM,
+    desktop: [],
   },
 ];
 
@@ -104,52 +104,31 @@ export function Showcase({ page = false }: { page?: boolean }) {
           onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
           onPointerLeave={() => setPaused(false)}
         >
-          <div className="mx-work__info">
-            <div className="mx-work__text" key={active}>
-              <h3>{project.name}</h3>
-              <p>{project.about}</p>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="mx-btn">
-                Visitar o site
-                <i />
-              </a>
-            </div>
-            <div className="mx-picker">
-              <button
-                type="button"
-                className="mx-picker__arrow"
-                onClick={() => go(active - 1)}
-                aria-label="Projeto anterior"
-              />
-              <ul>
-                {PROJECTS.map((p, i) => (
-                  <li key={p.name}>
-                    <button
-                      type="button"
-                      onClick={() => go(i)}
-                      aria-pressed={i === active}
-                      aria-label={p.name}
-                      title={p.name}
-                    >
-                      <img src={p.mobile} alt="" width={420} height={909} loading="lazy" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className="mx-picker__arrow mx-picker__arrow--next"
-                onClick={() => go(active + 1)}
-                aria-label="Próximo projeto"
-              />
-            </div>
-            <span className="mx-work__bar">
-              <i
-                key={active}
-                style={{ animationDuration: `${DURATION}ms` }}
-                onAnimationEnd={() => go(active + 1)}
-              />
-            </span>
-          </div>
+          <ul className="mx-work__list">
+            {PROJECTS.map((p, i) => (
+              <li key={p.name} className={i === active ? "is-active" : ""}>
+                <button type="button" onClick={() => go(i)} aria-pressed={i === active}>
+                  {p.name}
+                </button>
+                <div className="mx-work__more">
+                  <div>
+                    <p>{p.about}</p>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                      Visitar o site
+                    </a>
+                  </div>
+                </div>
+                <span className="mx-work__bar">
+                  {i === active && (
+                    <i
+                      style={{ animationDuration: `${DURATION}ms` }}
+                      onAnimationEnd={() => go(active + 1)}
+                    />
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <div
             ref={stage}

@@ -5,8 +5,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { getGPTAdsConfig } from "@/lib/gpt-ads.functions";
 import { useGPTAds, trackGPTAdsEvent } from "@/lib/gpt-ads-tracking";
-import { Logo, MARK_ARROW, MARK_BAR } from "@/components/site/Logo";
-import { Logo3D } from "@/components/site/Logo3D";
+import { Logo } from "@/components/site/Logo";
+import { Mark } from "@/components/site/Mark";
 import { Showcase } from "@/components/site/Showcase";
 import { Services } from "@/components/site/Services";
 import { Clients } from "@/components/site/Clients";
@@ -110,9 +110,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "py-4 bg-brand-deep/90 backdrop-blur-md border-b border-white/5"
-          : "py-6 bg-brand-deep/20 backdrop-blur-sm"
+        scrolled ? "py-4 bg-[#0B0D12]/90 backdrop-blur-md border-b border-white/5" : "py-6"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -167,7 +165,7 @@ export function Navbar() {
             }`}
           >
             <div className="overflow-hidden">
-              <nav className="glass-strong bg-[#0B1528]! shadow-elegant rounded-2xl p-3 flex flex-col">
+              <nav className="glass-strong bg-[#171A21]! shadow-elegant rounded-2xl p-3 flex flex-col">
                 {links.map((l) => {
                   const cls =
                     "px-4 py-3 rounded-xl text-sm text-white/85 hover:text-white hover:bg-white/10 transition-colors";
@@ -202,13 +200,13 @@ function Hero() {
   return (
     <section id="inicio" className="mx-hero">
       <div className="mx-hero__figure">
-        <Logo3D className="mx-hero__logo" />
+        <Mark className="mx-hero__logo" />
         <img
           className="mx-hero__photo"
           src={henrique}
           alt="Henrique Castro, fundador da MAXEASE Digital"
           width={760}
-          height={1215}
+          height={918}
           fetchPriority="high"
         />
       </div>
@@ -216,7 +214,7 @@ function Hero() {
         <h1>
           <span>Criamos experiências </span>
           <span>digitais que fazem </span>
-          <span>sua empresa crescer.</span>
+          <span>sua empresa crescer</span>
         </h1>
         <p>
           Sites profissionais e sistemas personalizados desenvolvidos para posicionar marcas e gerar
@@ -259,19 +257,7 @@ function About() {
             contribuir para o crescimento das empresas que confiam no nosso trabalho.
           </p>
         </div>
-        <div className="mx-about__figure" aria-hidden="true">
-          <svg className="mx-about__mark" viewBox="130 12 373 374">
-            <defs>
-              <linearGradient id="mx-marble" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#FFFFFF" />
-                <stop offset=".55" stopColor="#B9C6E6" />
-                <stop offset="1" stopColor="#4B63A8" />
-              </linearGradient>
-            </defs>
-            <path pathLength={1} d={MARK_BAR} />
-            <path pathLength={1} d={MARK_ARROW} />
-          </svg>
-        </div>
+        <Mark outline className="mx-about__mark" />
       </div>
     </section>
   );
@@ -303,7 +289,7 @@ export function Sites() {
 /* ---------------- Footer ---------------- */
 export function Footer() {
   return (
-    <footer className="relative bg-brand-deep py-24 overflow-hidden">
+    <footer className="relative bg-[#0B0D12] py-24 overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden opacity-20">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-blue/30 blur-[120px] rounded-full" />
@@ -319,9 +305,7 @@ export function Footer() {
             </p>
           </div>
           <div className="md:col-span-3">
-            <div className="font-display text-xl text-white mb-8">
-              Navegação
-            </div>
+            <div className="font-display text-xl text-white mb-8">Navegação</div>
             <ul className="space-y-4 text-sm font-semibold text-white/50">
               <li>
                 <Link to="/" hash="inicio" className="hover:text-brand-light transition-colors">
@@ -346,9 +330,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="md:col-span-4">
-            <div className="font-display text-xl text-white mb-8">
-              Redes Sociais
-            </div>
+            <div className="font-display text-xl text-white mb-8">Redes Sociais</div>
             <div className="flex items-center gap-6">
               <a
                 href="https://www.instagram.com/max.ease/"
