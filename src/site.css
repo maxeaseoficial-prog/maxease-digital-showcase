@@ -94,6 +94,8 @@
 
 /* ---- clientes: passam da esquerda para a direita */
 .mx-clients{position:relative;background:radial-gradient(60% 80% at 50% -10%,#2B303B,transparent 75%),var(--ink);color:#fff;padding:clamp(80px,9vw,132px) 0;overflow:hidden}
+.mx-clients__head{text-align:center}
+.mx-clients__head .mx-h2{margin-inline:auto;max-width:none}
 .mx-clients__head p{color:var(--soft);font-size:clamp(17px,1.4vw,20px);margin:16px 0 0}
 .mx-marquee{margin-top:clamp(48px,6vw,88px);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .mx-marquee ul{display:flex;align-items:center;width:max-content;list-style:none;margin:0;padding:0;animation:mx-marquee 46s linear infinite reverse;animation-play-state:paused}
