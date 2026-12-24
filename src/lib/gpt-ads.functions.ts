@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabaseClientWithToken, getValidatedAdminSession } from "@/lib/admin-auth";
 
 const gptAdsConfigSchema = z.object({
   id: z.string().uuid().optional(),
@@ -15,10 +15,18 @@ const gptAdsConfigSchema = z.object({
 
 export const getGPTAdsConfig = createServerFn({ method: "GET" })
   .handler(async () => {
-    const { data, error } = await supabase
-      .from('gpt_ads_config' as any)
-      .select('*')
-      .maybeSingle();
+    const { getSupabasePublicClient } = await import("@/lib/admin-auth.server");
+    const { setResponseHeader } = await import("@tanstack/react-start/server");
+    setResponseHeader("Cache-Control", "private, no-store");
+    const session = await getValidatedAdminSession();
+    const supabase = session
+      ? getSupabaseClientWithToken(session.session.access_token)
+      : getSupabasePublicClient();
+    // The full record stays behind admin RLS; public callers get only pixel fields.
+    const query = session
+      ? supabase.from('gpt_ads_config').select('*')
+      : supabase.rpc('get_public_gpt_ads_config');
+    const { data, error } = await query.maybeSingle();
 
     if (error) {
       console.error('Error fetching GPT Ads config:', error);
@@ -43,7 +51,9 @@ export const getGPTAdsConfig = createServerFn({ method: "GET" })
 export const updateGPTAdsConfig = createServerFn({ method: "POST" })
   .validator((data) => gptAdsConfigSchema.parse(data))
   .handler(async ({ data }) => {
-    // Basic server-side protection: in a real app, verify admin role here
+    const session = await getValidatedAdminSession();
+    if (!session) throw new Error("Unauthorized");
+    const supabase = getSupabaseClientWithToken(session.session.access_token);
     const { data: result, error } = await supabase
       .from('gpt_ads_config' as any)
       .upsert({

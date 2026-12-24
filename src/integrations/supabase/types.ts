@@ -410,6 +410,18 @@ export type Database = {
     }
     Functions: {
       admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      get_public_gpt_ads_config: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          budget_requested_enabled: boolean
+          config_code: string
+          lead_form_submitted_enabled: boolean
+          pixel_id: string
+          status: Database["public"]["Enums"]["gpt_ads_status"]
+          whatsapp_contact_enabled: boolean
+          whatsapp_number: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -157,7 +157,7 @@ export function getSupabaseServerAdminClient() {
   });
 }
 
-const getValidatedAdminSession = createServerOnlyFn(async () => {
+export const getValidatedAdminSession = createServerOnlyFn(async () => {
   const storedSession = await readAdminSessionCookie();
   if (!storedSession) return null;
 
