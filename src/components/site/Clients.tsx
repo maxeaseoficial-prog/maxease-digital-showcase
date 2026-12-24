@@ -26,8 +26,8 @@ export function Clients() {
   return (
     <section id="clientes" ref={ref} className="mx-clients">
       <div className="mx-wrap mx-clients__head">
-        <h2 className="mx-h2 mx-rise">Mais de 20 empresas já confiaram na MAXEASE</h2>
-        <p>E mais de 1.000 conteúdos entregues.</p>
+        <h2 className="mx-h2 mx-rise">Mais de 1.000 projetos entregues</h2>
+        <p>Algumas empresas que confiaram no nosso trabalho.</p>
       </div>
       <div className="mx-marquee">
         <ul>
