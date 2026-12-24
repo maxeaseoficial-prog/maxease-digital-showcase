@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       calendar_items: {
         Row: {
-          approval_history: Json
+          approval_history: NonNullable<Json>
           approval_token: string | null
           approved_at: string | null
           caption: string | null
@@ -42,8 +42,9 @@ export type Database = {
           video_path: string | null
           video_type: string | null
         }
+        ComputedFields: never
         Insert: {
-          approval_history?: Json
+          approval_history?: NonNullable<Json>
           approval_token?: string | null
           approved_at?: string | null
           caption?: string | null
@@ -70,7 +71,7 @@ export type Database = {
           video_type?: string | null
         }
         Update: {
-          approval_history?: Json
+          approval_history?: NonNullable<Json>
           approval_token?: string | null
           approved_at?: string | null
           caption?: string | null
@@ -118,6 +119,7 @@ export type Database = {
           tenant_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_project?: string | null
           avatar_url?: string | null
@@ -161,6 +163,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -196,6 +199,7 @@ export type Database = {
           whatsapp_contact_enabled: boolean
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_requested_enabled?: boolean
           config_code?: string | null
@@ -231,6 +235,7 @@ export type Database = {
           read: boolean
           title: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -264,6 +269,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -296,6 +302,7 @@ export type Database = {
           pdf_path: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -333,17 +340,18 @@ export type Database = {
       }
       site_config: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -357,6 +365,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -380,6 +389,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -399,7 +409,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
